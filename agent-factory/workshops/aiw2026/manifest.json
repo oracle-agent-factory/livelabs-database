@@ -16,7 +16,7 @@
     },
     {
       "title": "Lab 3: Build an Agent from a Custom Template",
-      "description": "Import, inspect, test, and publish the Market Sync Agent template.",
+      "description": "Import and publish the Market Sync Agent after verifying a cryptocurrency quote and how the flow handles unavailable prices.",
       "type": "livelabs",
       "filename": "../../custom-templates/custom-templates.md"
     },
