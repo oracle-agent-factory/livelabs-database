@@ -10,7 +10,7 @@
     },
     {
       "title": "Lab 2: Create Knowledge Agent (KA) and Data Analysis (DA) Agents",
-      "description": "Create reusable agents for approved unstructured documents and structured data.",
+      "description": "Create a Knowledge Agent from a PDF and a Data Analysis Agent using the Oracle EBS product inventory view.",
       "type": "livelabs",
       "filename": "../../prebuilt/prebuilt.md"
     },

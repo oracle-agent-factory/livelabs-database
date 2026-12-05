@@ -18,26 +18,30 @@ The Knowledge Agent uses retrieval-augmented generation (RAG) to answer question
 
 ### Prerequisites
 
-* You have completed the Agent Factory overview lab and are signed in with your assigned account
-* The workshop environment provides **Oracle EBS Operations Read Only**, access to the `APPS.XXAF_OPS_PRODUCTS_V` view, and the shared **AIW26-PAF-HOL6004-BOO6096** generative model
+* You have completed the Agent Factory overview lab and are signed in with your assigned **Editor** account
+* The workshop environment provides **Oracle EBS Operations Read Only**, access to the `APPS.XXAF_OPS_PRODUCTS_V` view, and the shared **PAF-WORKSHOP** generative model
 * You have a PDF to upload, or can save the documentation page in Task 2 as a PDF
 
 ## Task 1: Create and talk to a Data Analysis Agent using EBS product inventory
 
-1. In the sidebar, select **Data Analysis Agents**, then click **Create agent**. The database view is already available; you do not need to import a sample dataset.
+1. In **Model Management**, open **Generative models**. Find **PAF-WORKSHOP**, open its **Actions** menu, and choose **Set as my default LLM** if another model has the **Default** badge. Confirm that **PAF-WORKSHOP** has the **Default** badge.
+
+    ![The PAF-WORKSHOP Actions menu with Set as my default LLM.](images/data-analysis-model.jpg)
+
+    In the sidebar, select **Data Analysis Agents**, then click **Create agent**.
 
 2. In **Select data sources**, choose **Oracle EBS Operations Read Only** from the **Database** list. Wait for the available objects to load. Search for `XXAF_OPS_PRODUCTS`, select the `APPS.XXAF_OPS_PRODUCTS_V` **VIEW** card, then click **Next**. A Data Analysis Agent uses one table or view in this flow.
 
-    If the source or view is missing, ask your instructor to check access. If the wizard reports **Unable to connect to the Database** or publication reports `ORA-00942`, have the instructor check the connection and object access before retrying.
+    If the source or view is missing, or the wizard reports **Unable to connect to the Database**, ask your instructor to check the connection and view access. If your account already has an **EBS Product Inventory Agent**, open it and continue at step 6 while your instructor checks creation access.
 
     ![APPS.XXAF_OPS_PRODUCTS_V selected from Oracle EBS Operations Read Only.](images/data-analysis-create.jpg)
 
 3. In **Fill up agent details**, enter an **Agent name** and **Description**. For example:
 
-    * **Agent name:** EBS Product Inventory Agent
+    * **Agent name:** EBS Product Inventory Agent AB
     * **Description:** Analyze Oracle EBS products, installation status, and patch levels from the read-only product inventory view.
 
-    Add a unique suffix to your agent name so you can find it later. **Help description** is optional and can provide instructions or tips for using the agent. Click **Next**.
+    Replace `AB` with your initials or another unique suffix so you can find your agent later. **Help description** is optional and can provide instructions or tips for using the agent. Click **Next**.
 
     ![Data Analysis Agent details with the EBS product inventory view and an example name and description.](images/data-analysis-config.jpg)
 
@@ -55,11 +59,11 @@ The Knowledge Agent uses retrieval-augmented generation (RAG) to answer question
 
     ![Data tab showing the EBS product inventory and its columns.](images/data-analysis-data.jpg)
 
-7. Return to **Messages** and ask **How many EBS products are there for each installation status? Show the status codes and counts.** Review the answer, then open **SQL**, **Table**, and **Visualization** to inspect the generated query, results, and chart. Answers and available visualizations can vary with the model and question.
+7. Return to **Messages** and ask **How many EBS products are there for each installation status? Show the status codes and counts.** Review the answer. Open **SQL** and **Table** to inspect the generated query and results, then check **Visualization** if a chart is available.
 
     ![EBS Product Inventory Agent answering the installation-status count question.](images/data-analysis-answer.jpg)
 
-8. To check the counts independently, open **SQL executor**, enter the following read-only query, and click **Run SQL Query**. Compare the returned counts with the agent's answer.
+8. To check the counts independently, open **SQL executor**, enter the following read-only query, and click **Run SQL Query**. Compare the returned counts with the agent's answer. If chat is still preparing the exploration, use this query to check the view while you wait.
 
     ```sql
     <copy>
@@ -82,10 +86,10 @@ The Knowledge Agent uses retrieval-augmented generation (RAG) to answer question
 
 2. In the sidebar, select **Data Sources** and click **Add data source**. Choose **File Source** for **Source type**. Enter a **Source name** and **Description**, for example:
 
-    * **Source name:** Oracle Private Agent Factory Docs editor
+    * **Source name:** Oracle Private Agent Factory Docs AB
     * **Description:** Introduction to Oracle AI Database Private Agent Factory release 26.7.
 
-    Replace `editor` with a unique suffix containing only letters, numbers, or spaces. **Source name** does not accept punctuation such as hyphens or `@`. Drag the PDF into the upload area or use the file picker. Verify that the filename appears, then click **Add file source** to submit it.
+    Replace `AB` with a unique suffix containing only letters, numbers, or spaces. **Source name** does not accept punctuation such as hyphens or `@`. Drag the PDF into the upload area or use the file picker. Verify that the filename appears, then click **Add file source** to submit it.
 
     ![File Source form with a source name, description, attached PDF, and Add file source button.](images/knowledge-data-add.jpg)
 
@@ -95,7 +99,7 @@ The Knowledge Agent uses retrieval-augmented generation (RAG) to answer question
 
     ![Knowledge Agents page with the Create agent button.](images/knowledge-page.jpg)
 
-5. In **Select data sources**, choose **File system**. Find your source, such as **Oracle Private Agent Factory Docs editor**, and wait until its **Ingestion status** is **ingested**. **embedding** is an intermediate status, and its row cannot yet be selected. Use the refresh button beside the search field if needed. Then select its checkbox and click **Next**. If processing fails, inspect the source status details and ask your instructor for help before repeating the upload.
+5. In **Select data sources**, choose **File system**. Find your source, such as **Oracle Private Agent Factory Docs AB**, and wait until its **Ingestion status** is **ingested**. **embedding** is an intermediate status, and its row cannot yet be selected. Use the refresh button beside the search field if needed. Then select its checkbox and click **Next**. If processing fails, inspect the source status details and ask your instructor for help before repeating the upload.
 
     ![File source selected for the Knowledge Agent.](images/knowledge-data.jpg)
 
@@ -104,9 +108,9 @@ The Knowledge Agent uses retrieval-augmented generation (RAG) to answer question
     * **Agent name:** Oracle Private Agent Factory Documentation Agent
     * **Description:** Answer questions about Private Agent Factory using the uploaded introduction.
 
-    Select **AIW26-PAF-HOL6004-BOO6096** in the required **Generative Model** list. The backup model is **Backup-AIW2026-PAF-HOL6004-BOO6096**; use it if directed by your instructor. Model names can differ between environments. **Help description** is optional. Add a unique suffix to your agent name. Click **Next**.
+    Select **PAF-WORKSHOP** in the required **Generative Model** list. **Help description** is optional. Add a unique suffix to your agent name. Click **Next**.
 
-    ![Knowledge Agent configuration with an example name, description, and selected generative model.](images/knowledge-config.jpg)
+    ![Knowledge Agent configuration showing an example name, description, and PAF-WORKSHOP in the Generative Model field.](images/knowledge-config.jpg)
 
 7. Review the selected source and agent details, then click **Publish agent**. Wait for publication to finish.
 
@@ -142,4 +146,4 @@ You created a Data Analysis Agent over an Oracle EBS product inventory view and 
 * Allen Hosler, Principal Product Manager, Database Applied AI
 * Kumar G. Varun, Lead PM, Oracle Database Applied AI
 
-**Last Updated Date** - October 27, 2026
+**Last Updated Date** - December 4, 2026

@@ -10,19 +10,17 @@ Estimated Time: 15 minutes of learner activity; environment preparation is separ
 
 - Provide working shared monitoring tools before the session.
 - Connect server measurements to application evidence.
-- Demonstrate why observation time and coverage matter.
+- Help learners verify observation times and coverage.
 
 ## Preparation
 
-Ensure each learner can see **Linux OS Monitoring** in My Custom Flows, choose the **Linux OS Monitoring** MCP connection and use the workshop model. Existing prepared accounts already have the original Bootcamp flow; verify access after any account or sharing change.
-
-In the AIW HOL instance, **editor@oracleagentfactory.com** owns the **Linux OS Monitoring** MCP connection. Its **Manage access > Groups** settings share it with **aiw26-all-users** at **Can view** access, confirmed in the Editor account on October 21, 2026. Lab users reuse that connection in their cloned flows. Ensure every assigned learner belongs to the group, and keep the learner-account execution check below when preparing a session.
+Before class, verify that each learner can find **Linux OS Monitoring** in My Custom Flows, select the **Linux OS Monitoring** MCP connection and use the workshop model. Learners reuse the supplied connection in their own flows.
 
 The tool list must contain system overview, resource usage, top processes, filesystem usage, service/network status and recent history. Keep all six explicitly selected. The agent has no shell, restart or other mutation tool.
 
-The monitored environment contains two HTTP applications and three background jobs. Its filesystem tool covers a configured operations filesystem, not every disk. Assigned CPU and memory capacity and the small temporary filesystem are demonstration settings. A healthy server is a valid lab outcome.
+The monitored environment contains two HTTP applications and three background jobs. Its filesystem tool covers a configured operations filesystem, not every disk. The lab uses assigned CPU and memory limits and a small temporary filesystem. A healthy server is a valid lab outcome.
 
-Learners replace the copied Agent instructions with the supplied lab file. This keeps operator answers focused on observations and removes internal model references from the original demonstration instructions. The separately validated handover format uses four bullets, without a table.
+Learners replace the copied Agent instructions with the supplied lab file. This keeps operator answers focused on observations and removes internal model references from the supplied example's instructions. The handover exercise uses four bullets, without a table.
 
 ## Facilitation cues
 
@@ -32,20 +30,20 @@ For a longer opening: "Say you are handing over an operations shift. Your collea
 
 Ask: "If CPU is low, is the application healthy?" Have learners identify an actual application check, then distinguish it from a running process or heartbeat.
 
-On the builder screen, point out that the MCP server is a tool provider. The Agent chooses which tools to call based on the question. Show how a general health request differs from an application, filesystem or trend question.
+On the builder screen, ask learners to identify the MCP server as a tool provider. The Agent chooses which tools to call based on the question. Have learners compare the checks used for a general health request with those used for an application, filesystem or trend question.
 
 For the handover, ask the class to retain the time, scope and one next check while shortening the prose. A shorter answer should not become more confident than its evidence.
 
-## Builder walkthrough
+## Builder checkpoints
 
-| Stop | Functional point | Technical point to demonstrate |
+| Component | Learning point | What learners should verify |
 | --- | --- | --- |
 | 1. Chat input | Accept the colleague's everyday question. | Its Message output supplies the Agent's Prompt. No tool names are needed in the operator's question. |
-| 2. MCP server | Make a bounded set of checks available. | Show the six selected tools. The connection supplies structured evidence; it does not supply a shell or restart operation. |
-| 3. Agent | Decide which checks answer the question. | Show the model and instructions: system plus service checks for general health, processes for application questions, history for trends. The tools are available on demand, rather than six mandatory steps for every request. |
+| 2. MCP server | Make a bounded set of checks available. | Identify the six selected tools. The connection supplies structured evidence; it does not supply a shell or restart operation. |
+| 3. Agent | Decide which checks answer the question. | Check the model and instructions: system plus service checks for general health, processes for application questions, history for trends. The tools are available on demand, rather than six mandatory steps for every request. |
 | 4. Chat output | Return a useful assessment or handover. | The Agent's Message becomes the response. The final exercise changes the format while preserving times, scope and gaps. |
 
-Before the application check, take a quick vote: "CPU is almost idle. Safe to go home?" Then reveal the application and job checks. If everything is healthy, use that to discuss what was actually checked rather than searching for a fault to keep the story going.
+Before the application check, take a quick vote: "CPU is almost idle. Safe to go home?" Then have learners inspect the application and job checks in their own responses. If everything is healthy, discuss which evidence supports that assessment and what remains unchecked.
 
 ## Timing and checkpoints
 
@@ -62,11 +60,11 @@ Before class, verify successful tool execution from a learner account. If a tool
 
 ## Production discussion and next steps
 
-Say: "This demo checks one configured machine and a few applications. Production would add authorized fleet selection, retained telemetry, service-specific definitions and organizational thresholds. Any remediation would be a separate workflow."
+Say: "In this lab, you configured an assistant to check one machine and a few applications. To extend it for production use, add authorized fleet selection, retained telemetry, service-specific definitions and organizational thresholds. Any remediation would be a separate workflow."
 
-The demo fixes the machine, application list, ports and operations filesystem in the tools and instructions. To productize it, move that inventory into an authorized configuration source, identify the requested host explicitly, define checks per service, retain time-series evidence and test stale or unavailable telemetry. Keep diagnostic access separate from any later remediation capability. No SQL is required for this agent.
+The lab's tools and instructions use a fixed machine, application list, ports and operations filesystem. To support multiple environments, move that inventory into an authorized configuration source, identify the requested host explicitly, define checks per service, retain time-series evidence and test stale or unavailable telemetry. Keep diagnostic access separate from any later remediation capability. No SQL is required for this agent.
 
-The DBA Incident Detective is a separate captured database case. Do not imply the Linux demonstration machine hosts that database unless the environment has been explicitly configured that way.
+The DBA Incident Detective is a separate captured database case. Do not imply the Linux lab machine hosts that database unless the environment has been explicitly configured that way.
 
 ## Acknowledgements
 

@@ -7,6 +7,12 @@
       "description": "Watch the agent presentations and demos, with optional hands-on participation using presenter-provided Private Agent Factory access.",
       "type": "livelabs",
       "filename": "../../aiw26-bootcamp/bootcamp.md"
+    },
+    {
+      "title": "Lab 1: Overview of Oracle AI Database Private Agent Factory",
+      "description": "Explore pre-built agents, templates, Agent Builder, utilities, and shared product resources.",
+      "type": "livelabs",
+      "filename": "../../paf-overview/paf-overview.md"
     }
   ]
 }
