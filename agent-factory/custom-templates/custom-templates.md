@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Use the **Market sync agent** template to build a portfolio lookup agent in Oracle AI Database Private Agent Factory. You will inspect its flow, change its prompt, and test how it uses Alpha Vantage for stock prices and CoinGecko for cryptocurrency prices. Publish your flow after verifying its results, then explore how an external application can call it.
+Use the **Market sync agent** template to build a portfolio lookup agent in Oracle AI Database Private Agent Factory. You will inspect its flow, change its prompt, verify a cryptocurrency quote from CoinGecko, and check how the flow reports an unavailable stock quote. Publish the tested flow, then explore how an external application can call it.
 
 **Estimated Time:** 20 minutes
 
@@ -20,7 +20,7 @@ By the end of this lab, you will be able to:
 
 - Access to the workshop Private Agent Factory instance using the credentials provided by your instructor.
 - Permission to create, edit, and publish your own custom flows.
-- The **PAF-WORKSHOP** language model and the template's Alpha Vantage and CoinGecko MCP connections.
+- The **PAF-WORKSHOP** model and the supplied CoinGecko MCP connection. The Alpha Vantage MCP endpoint currently denies access for this workshop, so the stock question exercises the unavailable-price path.
 
 ## Task 1: Import and name the template
 
@@ -54,7 +54,7 @@ By the end of this lab, you will be able to:
 
 3. In the **Agent** node, open **Select LLM to use** and select **PAF-WORKSHOP (openai_compatible)**. Confirm the selected model before continuing.
 
-4. Inspect the MCP server nodes and their notes. The template supplies URLs directly in the nodes; the **MCP server** list can remain unselected when an inline URL is configured. Alpha Vantage and CoinGecko do not have to appear on the **MCP Servers** settings page for these inline connections to be used. Keep the supplied connections and credentials. If a model or tool connection is missing, ask the instructor to check it. Click **Save** in the toolbar if your changes enable it.
+4. Inspect the MCP server nodes and their notes. The template supplies URLs directly in the nodes; the **MCP server** list can remain unselected when an inline URL is configured. Alpha Vantage and CoinGecko do not have to appear on the **MCP Servers** settings page for these inline connections to be used. Keep the supplied connections and credentials. If **PAF-WORKSHOP** or the CoinGecko connection is missing, ask your instructor to check it. Click **Save** in the toolbar if your changes enable it.
 
 ## Task 3: Establish a baseline and customize the prompt
 
@@ -66,9 +66,7 @@ By the end of this lab, you will be able to:
     </copy>
     ```
 
-2. Note the response format and the type of quote the tool returned. A standard quote can provide a price and trading date even when realtime access is unavailable. In the example below, the agent calls the holding value an estimate. It uses a price reported by Alpha Vantage and calculates the value for 10 shares.
-
-    ![Baseline stock answer using an Alpha Vantage standard quote, with the trading date and calculated holding value.](images/template-ms-stock-baseline.jpg)
+2. Note the response format and how it handles an unavailable stock quote. If it gives a price without a matching tool result, record that as a problem to fix in the prompt.
 
     Use the back arrow at the top of the chat to return to Agent Builder.
 
@@ -95,9 +93,9 @@ By the end of this lab, you will be able to:
 
 5. Click **Save prompt** on the node, then **Save** in the toolbar. The prompt controls the response format and failure handling; the MCP connections still supply the pricing tools.
 
-## Task 4: Test both tool paths and verify the results
+## Task 4: Verify the cryptocurrency quote and stock failure handling
 
-1. Open **Playground** again and click **New chat**. Repeat the stock question from Task 3. Compare its response with your baseline. The new response should use the requested columns, identify the quote type when available, and mark a missing quote as unavailable.
+1. Open **Playground** again and click **New chat**. Repeat the stock question from Task 3. Compare its response with your baseline. The new response should use the requested columns. When Alpha Vantage denies access, verify that it marks both the price and holding value as unavailable.
 
 2. Start another **New chat** and test the cryptocurrency path:
 
@@ -111,18 +109,18 @@ By the end of this lab, you will be able to:
 
 3. Review each answer against the returned tool data. Expand tool output or execution details when available; ask the instructor to show the execution trace if the chat does not expose it. An answer naming a tool is not proof that the tool ran successfully.
 
-    - The stock lookup should use Alpha Vantage, and the cryptocurrency lookup should use CoinGecko.
+    - The cryptocurrency lookup should use CoinGecko. The stock lookup should report Alpha Vantage as unavailable when access is denied.
     - Check the asset, currency, returned price, and available timestamp. A standard quote may report only the latest trading date. A price returned by the tool is enough to calculate the holding value at that quoted price.
-    - Verify `holding value = quantity × returned price`: multiply the NVDA price by 10 and the BTC price by 0.01.
+    - Multiply the returned BTC price by 0.01 to verify its holding value. If Alpha Vantage access has been restored and returns a quote, multiply the NVDA price by 10.
     - A failed lookup should show an unavailable price and holding value. If some lookups succeed, any total must be labeled partial.
 
-4. If a lookup fails or the service returns a rate limit, check the error with the instructor before retrying. Shared tool credentials can have request limits. Do not repeatedly submit the same question or treat an estimated answer as a successful lookup.
+4. If CoinGecko fails, check the error with your instructor before retrying.
 
-    The shared Alpha Vantage service can return a standard quote, reject realtime access, or report a rate limit. The revised prompt must handle an unavailable quote without inventing a price. Use the unavailable quote in the screenshot below to check the failure-handling behavior: the price and holding value should be unavailable, and the holding should be excluded from the total.
+    The example below shows how an unavailable stock quote appears in the price and holding value columns.
 
     ![Stock lookup showing unavailable price and holding value and a partial total after a reported Alpha Vantage limit.](images/template-ms-stock-unavailable.jpg)
 
-5. If Playground stays at **Processing**, open **Chat history** and reopen the conversation to check for a result. If the message says an application restart interrupted the run, retry the question once. If Playground stays at **Loading chat** or has no usable message input, reopen your flow from **My Custom Flows** using **Run flow**. Ask the instructor to check ongoing failures. Publish after you verify both tool paths and their calculations.
+5. If Playground stays at **Processing**, open **Chat history** and reopen the conversation to check for a result. If the message says an application restart interrupted the run, retry the question once. If Playground stays at **Loading chat** or has no usable message input, reopen your flow from **My Custom Flows** using **Run flow**. Ask the instructor to check ongoing failures. Publish after checking a successful BTC lookup and its calculation and confirming that the NVDA response handles the result correctly.
 
 ## Task 5: Publish the verified flow
 
@@ -130,7 +128,7 @@ By the end of this lab, you will be able to:
 
 2. Click **Publish**, review the **Publish Workflow** dialog, and click **Confirm** after completing the verification in Task 4.
 
-3. Open **My Custom Flows**, locate your named flow, and use **Run flow** to open it. Check that the saved prompt changes are still reflected in its responses.
+3. Open **My Custom Flows**, locate your named flow, and use **Run flow** to open it. Repeat the BTC question and check that the response still follows the saved format.
 
 ## Task 6: Explore external access to the published flow
 

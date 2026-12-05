@@ -18,7 +18,7 @@ The Knowledge Agent uses retrieval-augmented generation (RAG) to answer question
 
 ### Prerequisites
 
-* You have completed the Agent Factory overview lab and are signed in with your assigned **Editor** account
+* You have completed the Agent Factory overview lab and are signed in with your assigned workshop account
 * The workshop environment provides **Oracle EBS Operations Read Only**, access to the `APPS.XXAF_OPS_PRODUCTS_V` view, and the shared **PAF-WORKSHOP** generative model
 * You have a PDF to upload, or can save the documentation page in Task 2 as a PDF
 
@@ -122,7 +122,7 @@ The Knowledge Agent uses retrieval-augmented generation (RAG) to answer question
 
 9. Ask a question supported by your PDF. For the documentation example, ask **What are the different ways to build an agent in Oracle Private Agent Factory?**
 
-10. Open a citation to inspect the supporting passage in your source document. Compare it with the answer, then try a follow-up such as **Which pre-built agents ship with Oracle AI Database Private Agent Factory?** If a short follow-up is classified as outside the agent's scope, restate the product or topic explicitly. If you uploaded a different PDF, use questions appropriate to that document.
+10. Open a citation to inspect the supporting passage in your source document. If the citation downloads the PDF, open the downloaded file and find the relevant passage. Compare it with the answer, then try a follow-up such as **Which pre-built agents ship with Oracle AI Database Private Agent Factory?** If a short follow-up is classified as outside the agent's scope, restate the product or topic explicitly. If you uploaded a different PDF, use questions appropriate to that document.
 
     ![Documentation Knowledge Agent answering the lab question with a link to the uploaded introduction PDF.](images/knowledge-answer.jpg)
 

@@ -25,11 +25,11 @@ In this lab, you will:
 - The application URL and sign-in details supplied by your instructor.
 - A learner account with permission to view the workshop features.
 
-> **Note:** Use your assigned workshop **Editor** account to inspect the supplied resources. If your workshop menu includes later labs, you can use those resources to build and test agents there.
+> **Note:** Sign in with the participant credentials supplied by your instructor. If your workshop menu includes later labs, you can use those resources to build and test agents there.
 
 ## Task 1: Explore Getting Started
 
-1. Open the Agent Factory URL supplied by your instructor and sign in with your workshop account.
+1. Open [Agent Factory for the hands-on lab](https://try.oracleagentfactory.com/agentFactory/) and sign in with your assigned workshop account.
 
 2. Select **Getting Started** in the left navigation menu.
 
