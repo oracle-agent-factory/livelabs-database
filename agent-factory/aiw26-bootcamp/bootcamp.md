@@ -31,11 +31,13 @@ The presentation and demos introduce a repeatable approach to designing enterpri
 
 ## Task 2: Follow along with the presenters (optional)
 
-1. Open the **Private Agent Factory URL provided by the presenters** in your browser.
+1. Open [Oracle AI Database Private Agent Factory](https://try.oracleagentfactory.com/agentFactory/) in your browser. Use the URL supplied by the presenters if they direct you to another instance.
 
 2. **Sign in using the credentials provided during the session.** If you need access details or help signing in, ask a presenter.
 
-3. Follow the presenters as they design, build, and test the agents. Use the data, prompts, and templates provided for the demo to try the steps yourself in Private Agent Factory.
+3. Open **Lab 1: Overview of Oracle AI Database Private Agent Factory** from the workshop menu to find the supplied agents, flows, data sources, and models.
+
+4. Follow the presenters as they design, build, and test the agents. Use the demo data, prompts, and templates they provide. If a step asks you to select a generative model, choose **PAF-WORKSHOP**.
 
 ## Summary
 

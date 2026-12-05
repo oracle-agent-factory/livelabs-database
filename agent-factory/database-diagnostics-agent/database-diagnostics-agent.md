@@ -2,11 +2,9 @@
 
 ## Introduction
 
-In this lab, you will build a **Retail Data Insights Agent** in Oracle AI Database Private Agent Factory. The agent uses the **Database Tools MCP Server** to discover sample retail database objects and query their data.
+In this lab, you will use **Agent Builder** in Oracle AI Database Private Agent Factory to create a custom AI agent connected to the MCP Server for Exadata Database Service. You will configure its model and tools, connect the chat components, and test the flow in Playground.
 
-The workshop provides this connection under the name **MCP Server for Exadata Database Service**. You will configure its `schema_information` and `sql_run` tools, connect them to an Agent, and test questions about stores, inventory, stockout risk, and replenishment recommendations.
-
-The configured database tools and permissions govern access to the sample data. Compare the agent's answers with returned query results to verify its findings.
+Ask questions about the supplied retail sales data, inspect the returned tool results, and verify the agent's answers. The preconfigured MCP connection provides access to the workshop database through the approved tools.
 
 **Estimated Time:** 10 minutes
 
@@ -14,10 +12,9 @@ The configured database tools and permissions govern access to the sample data. 
 
 In this lab, you will:
 
-- Create a custom AI agent using Agent Builder in Private Agent Factory.
-- Connect the agent to the workshop's Database Tools MCP Server.
-- Select the `schema_information` and `sql_run` tools for database discovery and read-only queries.
-- Test retail-data questions and verify the answers against returned tool results.
+- Create a custom AI agent using Agent Builder.
+- Connect a custom agent to the managed MCP Server for Exadata Database Service.
+- Test grounded responses using natural language.
 
 ### Prerequisites
 
@@ -25,12 +22,12 @@ Before starting this lab, verify that the following resources are available:
 
 - Access to the Oracle AI Database Private Agent Factory workshop environment.
 - The workshop user credentials provided to you.
-- Access to the language model configured for the workshop.
+- Access to the **PAF-WORKSHOP** language model.
 - Access to the preconfigured MCP Server for Exadata Database Service and its sample retail sales dataset.
 
 > **Note:** The database, AI models, network access, IAM configuration, and supporting resources required for this workshop are provided as part of the workshop environment unless otherwise specified.
 
-You will use **Agent Builder** to create a custom AI agent that interacts with Oracle AI Database through the Database Tools MCP Server connection prepared for this workshop.
+You will use **Agent Builder** to create a custom AI agent that interacts with Oracle AI Database through the managed MCP Server preconfigured for this workshop.
 
 Model Context Protocol provides a standardized interface through which an AI agent can discover and invoke approved tools. In this workshop, the MCP Server provides the governed connection between Private Agent Factory and Oracle AI Database.
 
@@ -49,10 +46,10 @@ Custom AI Agent
 MCP Tool
   |
   v
-Database Tools MCP Server
+Exadata Database Service MCP Server
   |
   v
-Oracle AI Database (sample retail data)
+Oracle AI Database
 ```
 
 ## Task 1: Review the Preconfigured MCP Server
@@ -63,22 +60,21 @@ In this task, you will locate and review the MCP Server that has already been co
 
 2. Select **MCP Servers**.
 
-3. Locate the preconfigured MCP Server named: ***MCP Server for Exadata Database Service***
+3. Locate **MCP Server for Exadata Database Service**.
 
-4. Confirm that the MCP Server status is **Connected**.
+4. Check the connection status. If the row shows **disconnected**, click **Test connection** in **Actions** and check the status again.
 
-    ![mcp servers](./images/mcp-servers.png)
+    ![MCP Servers showing the shared Exadata connection with a connected status and the View icon.](./images/mcp-servers.png)
+
+    If the test still shows **disconnected**, tell your instructor the connection name and status. Continue with the flow setup. Run the retail questions in Task 5 once the connection is available.
+
+    ![Exadata MCP connection showing disconnected beside the two Actions icons.](./images/exadata-connection-check.png)
 
     > **Important:** The MCP Server has already been configured for you. Do not click **Add MCP server**, modify the configuration, enter credentials, or delete the existing MCP Server.
 
 5. In the **Actions** column, click the **View** icon.
 
-6. Review the MCP Server details displayed in the dialog, including:
-
-    - MCP Server name
-    - Resource access
-    - Sharing information
-    - Ownership
+6. Confirm that the MCP Server name in the dialog matches the connection you selected, then close the dialog.
 
     You have now located and reviewed the preconfigured MCP Server in Private Agent Factory.
 
@@ -99,7 +95,7 @@ In this task, you will locate and review the MCP Server that has already been co
     For example:
 
     ```text
-    <copy>Retail Data Insights Agent</copy>
+    <copy>Database MCP Agent</copy>
     ```
 
     Enter a description.
@@ -107,9 +103,10 @@ In this task, you will locate and review the MCP Server that has already been co
     For example:
 
     ```text
-    <copy>An MCP-powered retail data agent connected to the Database Tools MCP Server. It uses configured Oracle Database tools and reports to answer natural-language questions about the retail dataset.</copy>
+    <copy>Custom AI agent that interacts with Oracle AI Database using MCP</copy>
     ```
 
+    ![name flow](./images/name-flow-save.png)
 
 4. Click **Save changes** to create the flow.
 
@@ -117,75 +114,55 @@ In this task, you will locate and review the MCP Server that has already been co
 
 1. Select the **Agent** component on the canvas.
 
-2. Under **Select LLM to use**, select the LLM provided for the workshop environment:
+2. In **Select LLM to use**, choose **PAF-WORKSHOP (openai_compatible)**.
 
-    Select `AIW26-PAF-HOL6004..`, as shown in the screenshot, or the model specified by your instructor.
+    ![Agent node showing PAF-WORKSHOP in Select LLM to use.](./images/configure-agent.png)
 
 3. In **Custom instructions**, enter the following:
 
     ```nohighlight
-    <copy>You are the Retail Data Insights Agent, an enterprise assistant for the Northstar retail dataset in Oracle Database.
+    <copy>You are an enterprise database assistant.
 
-    Use the connected MCP tools whenever a question needs data, schema details or calculations. Prefer the built-in AGENT_* functions, called as SELECT AGENT_X(...) FROM dual, because they apply the business rules. Look up their parameters in USER_ARGUMENTS.
+    Use the connected MCP tools whenever information must be retrieved from Oracle AI Database.
 
-    Base answers on tool results. Do not invent records, values, table or column names, or query results. If a query fails or results are incomplete, say so and ask one focused follow-up question.
+    Base database-related answers on information returned by the MCP tools. Do not invent database records, values, or query results.
 
-    The data is frozen at the latest inventory snapshot (2026-10-16 06:00). Treat that as "now" and say "as of the snapshot".
-
-    This environment is read-only. Never call AGENT_RECORD_RECOMMENDATION, AGENT_DRAFT_REPLENISHMENT_ORDER or AGENT_PLACE_PRODUCT_HOLD, because they write data even inside a SELECT. Never run INSERT, UPDATE, DELETE, DDL or COMMIT. Do not expose credentials or secrets.
-
-    Answer concisely with short bullets or a table. For policy answers, cite rules as [1], [2] and end with a Sources list giving the reference code, document name and section.</copy>
+    Provide clear and concise responses using short bullet points. When appropriate, include the tool or database information used to support the answer.</copy>
     ```
 
 4. In **Agent description**, enter the name of the agent:
 
     ```nohighlight
-    <copy>Answers questions about North Superstore retail stores, products, inventory, sales, promotions, supplier orders and company policies, using read-only access to Oracle Database through MCP.</copy>
+    <copy>Exascale Data Assistant</copy>
     ```
 
 5. Leave the **Prompt** field blank.
 
 6. Leave **Temperature** at the workshop default of `0.01`.
 
-7. Review the Agent configuration
-
-    ![name flow](./images/configure-agent.png)
-
 ## Task 4: Add the MCP Tools
 
-1. Add an **MCP Server** component to the workflow. Select the MCP Server connection configured earlier.
+1. Add an **MCP server** component to the workflow. In its **MCP server** list, select **MCP Server for Exadata Database Service**.
 
-    Review the tools available from the MCP Server.
+    ![Exadata connection and Allowed tools on the MCP server component.](./images/mcp-server-tool.png)
 
-    ![mcp server tool](./images/mcp-server-tool.png)
-
-    In **Allowed tools**, select the tools approved by your instructor for schema and object discovery and read-only queries. For this lab, choose ***schema\_information*** and ***sql\_run***
+    In **Allowed tools**, select `schema_information` for schema discovery and `sql_run` for read-only queries. Use the equivalent tools if your instructor supplies a different configuration. Leaving this field empty enables all tools exposed by the server.
 
     > **Note:** Limiting an agent to the tools required for its intended task reduces unnecessary capabilities and helps maintain a governed agent workflow.
 
-2. Connect the MCP Server component to the **Tools** input of the Agent component.
+2. Connect the **Tools** output of **MCP server** to the Agent's **Tools** input.
 
-    ![mcp server tool](./images/connect-mcp.png)
-
-3. Add and connect the remaining workflow components.
-
-    Add the Chat Input and Chat Output components.
-
-    ![chat components](./images/chat-components.png)
+3. Add **Chat input** and **Chat output**.
 
     Connect the **Message** output of **Chat input** to the Agent's **Prompt** input. Connect the Agent's **Message** output to the **Message** input of **Chat output**.
 
-    ![connect chat](./images/connect-chat.png)
+    ![Retail example showing the connected Exadata MCP server, Chat input, PAF-WORKSHOP Agent, and Chat output.](./images/connect-chat.png)
 
 4. Click **Save** to save the custom agent flow.
 
-    ![save flow](./images/save-flow.png)
+## Task 5: Test the MCP Connection in Playground
 
-## Task 5: Ask the agent questions in Playground
-
-1. Select **Playground** in the upper-right corner of the flow editor.
-
-    ![open playground](./images/playground.png)
+1. With the Exadata MCP Server connected, open the completed workflow in **Playground**.
 
 2. Enter a prompt that asks the agent about its available database capabilities.
 
@@ -194,83 +171,82 @@ In this task, you will locate and review the MCP Server that has already been co
     For example:
 
     ```text
-    <copy>What tools do you have for my database, and what does each one do?</copy>
+    <copy>What database tools do you have available?</copy>
     ```
 
     Submit the prompt.
 
     ![database tools](./images/database-tools.png)
 
-3. Verify that the agent recognizes the tools exposed through the MCP Server.
-
-    ![database tools](./images/database-tools-second.png)
+3. Verify that the agent recognizes the tools exposed through the MCP Server. If Playground reports **tools discovery failed**, use **Test connection** in **MCP Servers** and retry the tool question once. If the error returns, give the connection name and the error to your instructor, even if the connection status shows **connected**.
 
 4. Enter a natural-language question that requires information from the Oracle AI Database.
 
-    > **Note:** Use a question that corresponds to the sample database objects and data provided with the workshop. For this demonstration, we are using a sample fictional retail store dataset containing transaction, product, channel, regional, sales, and return information.
+    > **Note:** Use a question that corresponds to the sample database objects and data provided with the workshop. In this lab, query the supplied retail sales dataset containing transaction, product, channel, regional, sales, margin, and return information.
 
     For example:
 
     **Establish the data scope**
 
     ```text
-    <copy>What data is in this database? Which tables tell me about stores, products and stock?</copy>
+    <copy>Give me an executive summary of the retail sales data for the full available period. Include the date range, total net sales, total orders, total refunds, and sales by channel.</copy>
     ```
 
-5. Submit the question and observe the agent execution. 
+5. Submit the question.
 
-     ![database tools](./images/database-tables.png)
+6. Observe the agent execution. If it stays at **Processing**, reopen the conversation in **Chat history** to check for a result. If the message says an application restart interrupted the run, confirm the connection is available before retrying once.
 
-8. Review the response returned by the agent.
+7. Verify that the agent invokes an appropriate MCP tool. Expand the tool output or execution details when available; ask your instructor to show the execution trace if needed. An answer naming a tool alone does not verify that the tool ran successfully.
+
+8. Review the response returned by the agent. Check the snapshot date and the date range supporting each metric. The daily sales table can cover a longer period than the transaction table. A transaction count may count something other than distinct orders, and a partial channel breakdown covers only the dates supported by its source.
+
+    In this example, the agent reported net sales for the full sales period. It flagged distinct orders and refunds as unverified and gave channel figures for the shorter period covered by the transaction table.
+
+    ![Retail summary showing the full sales period and the limits on orders, refunds, and channel coverage.](./images/retail-summary-coverage.jpg)
 
     Ask more sample questions:
 
-    **Discovery**
+    **Analyze regional performance**
 
     ```text
-    <copy>What business tools are built into the database?</copy>
+    <copy>For the full available period, show total net sales by region. Include order count and each region’s percentage of total net sales. Sort from highest to lowest.</copy>
     ```
 
-    ![database tools](./images/business-tools.png)
-
-    **Store location**
+    **Analyze sales trends**
 
     ```text
-    <copy>Which stores are in the Chicago metro area.</copy>
+    <copy>Using the same daily sales table from the executive summary, use the read-only SQL tool to show monthly net sales for the full available period. Label partial months. If the source supports only transaction counts, label them as transaction counts and omit distinct-order totals.</copy>
     ```
 
-     ![database tools](./images/store-location-chicago.png)
+    Compare the highest and lowest full months and check the month-over-month changes. The first and last months in the example dataset have partial coverage.
 
-    **Inventory Analysis**
+    **Compare sales channels**
 
     ```text
-    <copy>Give me a list of stores and items at risk of stockout in the next 7 days</copy>
+    <copy>Compare WEB, STORE, and MOBILE for the full available period using total net sales, order count, average order value, gross margin amount, and margin percentage. Sort by net sales.</copy>
     ```
-    ![database tools](./images/stock-out.png)
 
-    **Stockout Analysis**
+    **Analyze product profitability**
 
     ```text
-    <copy>Why is there a risk of stockout for Premium Coffee at store 1042?</copy>
+    <copy>Using gross margin amount, defined as net sales minus cost, which five products generated the highest total gross margin? Include product name, category, net sales, cost, gross margin, and margin percentage.</copy>
     ```
-    ![database tools](./images/stock-out-analysis.png)
 
-    **Identify Recommendations to resolve stockout**
+    **Ask a cross-analysis question**
 
     ```text
-    <copy>I want recommendations on how to resolve the stockout</copy>
+    <copy>Among the five highest-margin products, which channel and region generated the most net sales?</copy>
     ```
-    ![database tools](./images/recommendations.png)
 
+    **Identify improvement opportunities**
 
     ```text
-    <copy>Which other Chicago stores could send Premium Coffee to store 1042, and how many units could each one spare?</copy>
+    <copy>Which region has the highest return rate? Calculate return rate as returned transactions divided by total transactions, and include net sales and refund amount.</copy>
     ```
-    ![database tools](./images/reco-second.png)
 
-9. Compare the answer with the returned tool data. Check the date range, totals, and calculations against the query results. 
+9. Compare the answer with the returned tool data. Check the date ranges, totals, and calculations against the query results. For a missing metric, ask which object and date range the agent checked. Ask your instructor to check the shared connection if the tools fail or the dataset cannot be queried.
 
-    Congratulations! You have now created a custom AI agent that can interact with Oracle AI Database through the configured Database Tools MCP Server.
+    Congratulations! You have now created a custom AI agent that can interact with Oracle AI Database through the managed MCP Server.
 
     This architecture enables AI applications to use enterprise database capabilities through a standardized MCP interface while database access remains governed independently from the agent.
 
@@ -280,4 +256,4 @@ In this task, you will locate and review the MCP Server that has already been co
 
 * Leo Alvarado, Vishal Patil, Product Management, Oracle Database Cloud Services, Multicloud
 
-**Last Updated Date** - November 11, 2026
+**Last Updated Date** - September, 2026

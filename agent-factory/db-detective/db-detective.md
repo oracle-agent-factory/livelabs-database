@@ -10,7 +10,7 @@ The instructor has already released the blocking transaction and rolled back the
 
 Estimated Time: 20 minutes
 
-> **Optional AIW activity:** Start after Labs 2 and 3. Choose this 20-minute extension if you want to combine database tools and a Knowledge Agent. You can complete it independently of Lab 4 and the Linux monitoring lab. Your instructor must prepare the incident, runbook and your database registration before you begin.
+> **Optional AIW activity:** Start after Labs 2 and 3. Choose this 20-minute extension if you want to combine database tools and a Knowledge Agent. You can complete it independently of Lab 4 and the Linux monitoring lab. Check that the resources listed below are available before you begin.
 
 ### Objectives
 
@@ -55,17 +55,15 @@ The instructor prepares the database connection, incident and document ingestion
 
     ![Cloned DBA flow showing Chat input, the read-only DBA Incident Lab database, DBA Incident Runbook Knowledge Agent, Agent and Chat output.](images/dba-builder.jpg)
 
-    The screenshots use a working copy named **My DBA Incident Detective - editor**. Use your own name or suffix for your copy.
-
 ## Task 2: Connect your evidence and runbook
 
 1. Select **Oracle database tools**. In **Database**, select **DBA Incident Lab** from your own available connections. Keep **Read only** enabled. Leave **SQL root workspace** empty.
 
-    Re-select the connection even if the copied flow already displays a value. A copied flow can retain the original owner's connection identifier.
+    Re-select **DBA Incident Lab** from the list even if the copied flow already displays a value.
 
 2. Select **Knowledge Agent**. In **Select Knowledge agent to use**, choose **DBA Incident Runbook**. Its **Tool** output is connected to the Agent; leave its Prompt field empty.
 
-3. Select **Agent**. In **Select LLM to use**, select the model supplied by the instructor, such as **AIW26-PAF-HOL6004-BOO6096**. Leave its Prompt field empty because Chat input supplies the question.
+3. Select **Agent**. In **Select LLM to use**, choose **PAF-WORKSHOP (openai_compatible)**. Leave its Prompt field empty because Chat input supplies the question.
 
 4. Review **Custom instructions**. The supplied instructions require the agent to query the available incident views, retrieve the relevant runbook sections, state the capture time, and separate observations from recommendations. They do not contain the answer's session identifiers.
 
@@ -116,7 +114,7 @@ The instructor prepares the database connection, incident and document ingestion
     <copy>What should I check before trying to fix it?</copy>
     ```
 
-2. Find the runbook reference in the answer. Open a document citation if the response provides one. You can also open the supplied [Blocking Investigation Runbook](files/dba-incident-runbook.pdf) and compare the answer with **RB-04: Check before intervention**.
+2. Find the runbook reference in the answer. Open a document citation if the response provides one. If the answer gives only section IDs such as **RB-04**, find them in the supplied [Blocking Investigation Runbook](files/dba-incident-runbook.pdf) and compare the instructions with the answer.
 
     The next checks include obtaining current evidence, confirming session identity, identifying the transaction owner, and understanding interruption or rollback impact. A runbook citation supports the procedure; the database records support the observed incident.
 

@@ -20,7 +20,7 @@ By the end of this lab, you will be able to:
 
 - Access to the workshop Private Agent Factory instance using the credentials provided by your instructor.
 - Permission to create, edit, and publish your own custom flows.
-- An instructor-provided language model and working Alpha Vantage and CoinGecko MCP connections. The workshop administrator prepares network access and any required tool credentials.
+- The **PAF-WORKSHOP** language model and the template's Alpha Vantage and CoinGecko MCP connections.
 
 ## Task 1: Import and name the template
 
@@ -38,7 +38,7 @@ By the end of this lab, you will be able to:
 
     ![Market sync flow in the Editor account with chat nodes, prompt, agent, and two MCP servers; the API-key field is redacted](images/template-ms-imported.jpg)
 
-    The example screenshot shows the renamed flow. Its Alpha Vantage URL field is deliberately redacted because the imported URL contains a key. Keep credentials out of your own screenshots and exported workshop files.
+    The screenshot hides the Alpha Vantage URL because it contains a key. Keep credentials out of your own screenshots and exported workshop files.
 
 2. Follow the connections from **Chat input** to **Prompt**, then to **Agent** and **Chat output**. The two **MCP server** nodes connect to the agent's **Tools** input.
 
@@ -52,7 +52,7 @@ By the end of this lab, you will be able to:
     | Chat output | Returns the agent's response to the chat. |
     | Sticky notes | Explain the template; they do not execute. |
 
-3. In the **Agent** node, check **Select LLM to use**. Select the model specified by your instructor. The imported template may select `xai.grok-4.3 (oci)`; available names and models depend on the instance.
+3. In the **Agent** node, check **Select LLM to use**. If **PAF-WORKSHOP (openai_compatible)** is already selected, keep it. Otherwise, select it from the list.
 
 4. Inspect the MCP server nodes and their notes. The template supplies URLs directly in the nodes; the **MCP server** list can remain unselected when an inline URL is configured. Alpha Vantage and CoinGecko do not have to appear on the **MCP Servers** settings page for these inline connections to be used. Keep the supplied connections and credentials. If a model or tool connection is missing, ask the instructor to check it. Click **Save** in the toolbar if your changes enable it.
 
@@ -62,17 +62,21 @@ By the end of this lab, you will be able to:
 
     ```text
     <copy>
-    For a demo portfolio, I have 10 shares of NVDA. Use the stock pricing tool to report the price in USD, its source and timestamp, and the value of the holding.
+    For a sample portfolio, I have 10 shares of NVDA. Use the stock pricing tool to report the price in USD, its source and timestamp, and the value of the holding.
     </copy>
     ```
 
-2. Note the response format and whether the answer identifies a returned price or an estimate. Use the back arrow at the top of the chat to return to Agent Builder.
+2. Note the response format and the type of quote the tool returned. A standard quote can provide a price and trading date even when realtime access is unavailable. In the example below, the agent calls the holding value an estimate. It uses a price reported by Alpha Vantage and calculates the value for 10 shares.
+
+    ![Baseline stock answer using an Alpha Vantage standard quote, with the trading date and calculated holding value.](images/template-ms-stock-baseline.jpg)
+
+    Use the back arrow at the top of the chat to return to Agent Builder.
 
 3. In the **Prompt** node's **Template** field, find the **EXCEPTION HANDLING** instructions. Replace the instruction that allows estimated values after a tool failure with:
 
     ```text
     <copy>
-    If a tool fails, report which price is unavailable. Do not estimate it or include it in the portfolio total.
+    If no pricing tool returns a quote for an asset, report its price and holding value as unavailable and exclude it from the portfolio total. You may use a standard quote or daily close returned by the tool. Label it as such.
     </copy>
     ```
 
@@ -81,9 +85,10 @@ By the end of this lab, you will be able to:
     ```text
     <copy>
     ### WORKSHOP RESPONSE FORMAT
-    Return a table with Asset, Quantity, Price (USD), Price source, Price timestamp, and Holding value (USD).
+    Return a table with Asset, Quantity, Price (USD), Price source, Quote date or timestamp, and Holding value (USD).
     Use only prices returned by the tools. If a price lookup fails, mark the price and holding value as unavailable and exclude that asset from the total.
     Label the total as partial when any lookup fails. Do not invent prices or timestamps.
+    When the tool supplies only a trading date, give the date and say the exact timestamp is unavailable.
     Include one brief sentence naming the tools used.
     </copy>
     ```
@@ -92,13 +97,13 @@ By the end of this lab, you will be able to:
 
 ## Task 4: Test both tool paths and verify the results
 
-1. Open **Playground** again and click **New chat**. Repeat the stock question from Task 3. Compare its response with your baseline: it should now use the requested columns and avoid estimated prices when a lookup fails.
+1. Open **Playground** again and click **New chat**. Repeat the stock question from Task 3. Compare its response with your baseline. The new response should use the requested columns, identify the quote type when available, and mark a missing quote as unavailable.
 
 2. Start another **New chat** and test the cryptocurrency path:
 
     ```text
     <copy>
-    For a demo portfolio, I have 0.01 BTC. Use the cryptocurrency pricing tool to report the price in USD, its source and timestamp, and the value of the holding.
+    For a sample portfolio, I have 0.01 BTC. Use the cryptocurrency pricing tool to report the price in USD, its source and timestamp, and the value of the holding.
     </copy>
     ```
 
@@ -107,17 +112,17 @@ By the end of this lab, you will be able to:
 3. Review each answer against the returned tool data. Expand tool output or execution details when available; ask the instructor to show the execution trace if the chat does not expose it. An answer naming a tool is not proof that the tool ran successfully.
 
     - The stock lookup should use Alpha Vantage, and the cryptocurrency lookup should use CoinGecko.
-    - Check the asset, currency, returned price, and available price timestamp. A stock quote may reflect a previous market close. If the tool does not supply a timestamp, the answer should say it is unavailable.
+    - Check the asset, currency, returned price, and available timestamp. A standard quote may report only the latest trading date. A price returned by the tool is enough to calculate the holding value at that quoted price.
     - Verify `holding value = quantity × returned price`: multiply the NVDA price by 10 and the BTC price by 0.01.
     - A failed lookup should show an unavailable price and holding value. If some lookups succeed, any total must be labeled partial.
 
 4. If a lookup fails or the service returns a rate limit, check the error with the instructor before retrying. Shared tool credentials can have request limits. Do not repeatedly submit the same question or treat an estimated answer as a successful lookup.
 
-    The shared Alpha Vantage service can return a standard quote, reject realtime access, or report a rate limit. The revised prompt must handle an unavailable quote without inventing a price. This screenshot shows that failure-handling case; it does not demonstrate a successful price lookup.
+    The shared Alpha Vantage service can return a standard quote, reject realtime access, or report a rate limit. The revised prompt must handle an unavailable quote without inventing a price. Use the unavailable quote in the screenshot below to check the failure-handling behavior: the price and holding value should be unavailable, and the holding should be excluded from the total.
 
     ![Stock lookup showing unavailable price and holding value and a partial total after a reported Alpha Vantage limit.](images/template-ms-stock-unavailable.jpg)
 
-5. If Playground stays at **Loading chat** or has no usable message input, reopen your flow from **My Custom Flows** using **Run flow** once. If the problem continues, ask the instructor to check the environment. Resume testing after it is resolved; publish only after both tool paths and the calculations are verified.
+5. If Playground stays at **Processing**, open **Chat history** and reopen the conversation to check for a result. If the message says an application restart interrupted the run, retry the question once. If Playground stays at **Loading chat** or has no usable message input, reopen your flow from **My Custom Flows** using **Run flow**. Ask the instructor to check ongoing failures. Publish after you verify both tool paths and their calculations.
 
 ## Task 5: Publish the verified flow
 
@@ -135,7 +140,7 @@ By the end of this lab, you will be able to:
 
 2. Review the text below the endpoint. External requests use `POST` and require an API key in the `Authorization: Bearer` header. Publication and authentication are both required for external execution.
 
-3. The sample Editor account shows **Endpoint URL**, **Agent ID for SDK**, and **A2A** tabs. API-key management is an administrator task; the Editor dialog does not show **API Key** or **Sample Code** tabs. For an optional external test, use the key and request example provided by your instructor for your specific flow. Keep the key out of screenshots and workshop files.
+3. For an optional external test, use the API key and request example provided by your instructor for your specific flow. Keep the key out of screenshots and workshop files.
 
 4. If no key is provided, finish this task by identifying the endpoint and explaining the publication and authentication requirements. See [Agent Builder: Publish and Chat With Your Agents Outside the Application](https://docs.oracle.com/en/database/oracle/agent-factory/26.7/paias/agent-builder.html) for details.
 
@@ -155,4 +160,4 @@ For a guided extension, choose **Optional Lab 5: Linux Monitoring** (15 minutes)
 - Allen Hosler, Principal Product Manager, Database Applied AI
 - Kumar G. Varun, Lead PM, Oracle Database Applied AI
 
-**Last Updated Date** - November 11, 2026
+**Last Updated Date** - October 21, 2026

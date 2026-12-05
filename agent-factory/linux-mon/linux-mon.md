@@ -26,7 +26,7 @@ In this lab, you will:
 - **Linux OS Monitoring** is available in **My Custom Flows**.
 - The **Linux OS Monitoring** MCP connection and workshop generative model are available to your account.
 
-The monitored machine and MCP server are prepared before the lab. In the AIW HOL instance, **editor@oracleagentfactory.com** owns the **Linux OS Monitoring** connection and shares it with the **aiw26-all-users** lab group with **Can view** access. Use this existing connection in your cloned flow. If it is missing or unavailable, ask the instructor to check your group access before continuing.
+Use the supplied **Linux OS Monitoring** connection in your cloned flow.
 
 ## Task 1: Make your own monitoring assistant
 
@@ -51,11 +51,15 @@ The monitored machine and MCP server are prepared before the lab. In the AIW HOL
 
     ![Editor Agent Builder showing the cloned monitoring assistant with Chat input, MCP server, Agent and Chat output connected.](images/linux-builder.jpg)
 
-    The screenshots use a working copy named **My Linux Monitoring Assistant - editor**. Use your own name or suffix for your copy.
-
 ## Task 2: Configure the tool connection
 
-1. Select the **MCP server** component and choose the supplied **Linux OS Monitoring** connection.
+Before configuring the component, open **Utilities** and select **MCP Servers**. Find **Linux OS Monitoring**. If the row shows **disconnected**, click **Test connection** in **Actions** and check again.
+
+![Linux OS Monitoring connection showing disconnected beside the View and Test connection actions.](images/linux-connection-check.png)
+
+If the connection is missing or still disconnected, give its name and status to your instructor. Use the example responses in Tasks 3 and 4 to review the expected evidence and handover, then run the prompts once the connection is restored.
+
+1. Return to **My Custom Flows** and use **Edit** to open your copy. Select the **MCP server** component and choose the supplied **Linux OS Monitoring** connection.
 
 2. In **Allowed tools**, select these six tools:
 
@@ -72,7 +76,7 @@ The monitored machine and MCP server are prepared before the lab. In the AIW HOL
 
     ![Linux OS Monitoring MCP component with all six monitoring tools explicitly selected.](images/linux-tools.jpg)
 
-3. Select **Agent**. In **Select LLM to use**, choose the workshop model, such as **AIW26-PAF-HOL6004-BOO6096**. Leave its Prompt field empty because Chat input supplies the question.
+3. Select **Agent**. In **Select LLM to use**, choose **PAF-WORKSHOP (openai_compatible)**. Leave its Prompt field empty because Chat input supplies the question.
 
 4. Replace **Custom instructions** with the complete contents of [Agent instructions](files/agent-instructions.txt). Review the guidance: a general health question requires both system and application checks. An application question also examines processes. A question about change over time requires recorded history.
 
@@ -92,9 +96,11 @@ The monitored machine and MCP server are prepared before the lab. In the AIW HOL
 
     A tool name mentioned in prose does not establish that the tool succeeded. If a tool failed, the answer should explain the gap.
 
-    ![Monitoring assistant answering the health question with a machine name, UTC observation times and measured resource checks.](images/linux-health-answer.jpg)
+    If the chat stays at **Processing**, reopen the conversation from **Chat history**. If an application restart interrupted it, check the connection before retrying once.
 
-    The example shows the start of the answer. Scroll within the message area to review the application checks and coverage limits. Live readings and timestamps will differ.
+    ![Monitoring assistant showing timestamped CPU, memory, filesystem and application checks, followed by coverage limits.](images/linux-health-answer.jpg)
+
+    The example shows the checks and coverage limits from one run. Live readings and timestamps will differ.
 
 3. Ask:
 
@@ -145,7 +151,7 @@ The monitored machine and MCP server are prepared before the lab. In the AIW HOL
 
 ## Learn More
 
-The demonstration checks one configured machine, five applications and a small operations filesystem. Its filesystem results do not cover every disk on the host. Production use would add authorized machine selection, retained telemetry and service-specific health criteria. Any remediation would be a separate workflow.
+Your lab assistant checks one configured machine, five applications and a small operations filesystem. Its filesystem results do not cover every disk on the host. To extend the assistant for production use, add authorized machine selection, retained telemetry and service-specific health criteria. Any remediation would be a separate workflow.
 
 - [Oracle Private Agent Factory documentation](https://docs.oracle.com/en/database/oracle/agent-factory/26.7/paias/)
 
