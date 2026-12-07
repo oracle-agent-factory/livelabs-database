@@ -2,11 +2,16 @@
 
 ## Introduction
 
-In this lab, you will build a **Retail Data Insights Agent** in Oracle AI Database Private Agent Factory. The agent uses the **Database Tools MCP Server** to discover sample retail database objects and query their data.
+**Create a Custom AI Agent Using The Managed MCP Servers for Exadata Database Service** shows how to build a custom AI agent in Oracle AI Database Private Agent Factory that uses both data plane and control plane MCP servers.
 
-The workshop provides this connection under the name **MCP Server for Exadata Database Service**. You will configure its `schema_information` and `sql_run` tools, connect them to an Agent, and test questions about stores, inventory, stockout risk, and replenishment recommendations.
+In this lab, you will explore **Oracle AI Database Private Agent Factory**, a no-code environment for building, deploying, and managing AI agents grounded in enterprise data.
 
-The configured database tools and permissions govern access to the sample data. Compare the agent's answers with returned query results to verify its findings.
+Using Agent Builder, you will create a custom AI agent for Exadata Database Service that combines AI models, agent workflows, and two MCP servers:
+
+- **Data plane:** The Database Tools MCP Server gives the agent access to configured database tools, such as SQL queries and approved SQL Reports, to answer questions about database data.
+- **Control plane:** Managed MCP Servers for OCI Database Services give the agent access to supported OCI control-plane tools for Exadata infrastructure, VM clusters, databases, and related operational information.
+
+Together, these MCP tools let the agent use enterprise data and Exadata resource context to answer questions across both areas, including health-check questions about the database and its infrastructure. Access to data and database operations remains governed by the configured tools and permissions.
 
 **Estimated Time:** 10 minutes
 
@@ -15,9 +20,9 @@ The configured database tools and permissions govern access to the sample data. 
 In this lab, you will:
 
 - Create a custom AI agent using Agent Builder in Private Agent Factory.
-- Connect the agent to the workshop's Database Tools MCP Server.
-- Select the `schema_information` and `sql_run` tools for database discovery and read-only queries.
-- Test retail-data questions and verify the answers against returned tool results.
+- Connect the agent to the Database Tools MCP Server to access configured database tools.
+- Connect the agent to the Managed MCP Server for OCI Database Services to access supported Exadata control-plane tools.
+- Test natural-language questions that combine database results with Exadata infrastructure and database information.
 
 ### Prerequisites
 
@@ -30,7 +35,7 @@ Before starting this lab, verify that the following resources are available:
 
 > **Note:** The database, AI models, network access, IAM configuration, and supporting resources required for this workshop are provided as part of the workshop environment unless otherwise specified.
 
-You will use **Agent Builder** to create a custom AI agent that interacts with Oracle AI Database through the Database Tools MCP Server connection prepared for this workshop.
+You will use **Agent Builder** to create a custom AI agent that interacts with Oracle AI Database through the managed MCP Server preconfigured for this workshop.
 
 Model Context Protocol provides a standardized interface through which an AI agent can discover and invoke approved tools. In this workshop, the MCP Server provides the governed connection between Private Agent Factory and Oracle AI Database.
 
@@ -49,10 +54,10 @@ Custom AI Agent
 MCP Tool
   |
   v
-Database Tools MCP Server
+Exadata Database Service MCP Server
   |
   v
-Oracle AI Database (sample retail data)
+Oracle AI Database
 ```
 
 ## Task 1: Review the Preconfigured MCP Server
@@ -117,9 +122,7 @@ In this task, you will locate and review the MCP Server that has already been co
 
 1. Select the **Agent** component on the canvas.
 
-2. Under **Select LLM to use**, select the LLM provided for the workshop environment:
-
-    Select `AIW26-PAF-HOL6004..`, as shown in the screenshot, or the model specified by your instructor.
+2. In **Select LLM to use**, choose **PAF-WORKSHOP (openai_compatible)**.
 
 3. In **Custom instructions**, enter the following:
 
@@ -147,9 +150,9 @@ In this task, you will locate and review the MCP Server that has already been co
 
 6. Leave **Temperature** at the workshop default of `0.01`.
 
-7. Review the Agent configuration
+7. Review the Agent configuration. The AI World screenshot shows the event model. Use **PAF-WORKSHOP** for this workshop.
 
-    ![name flow](./images/configure-agent.png)
+    ![Agent configuration from AI World](./images/configure-agent.png)
 
 ## Task 4: Add the MCP Tools
 
@@ -217,7 +220,7 @@ In this task, you will locate and review the MCP Server that has already been co
     <copy>What data is in this database? Which tables tell me about stores, products and stock?</copy>
     ```
 
-5. Submit the question and observe the agent execution. 
+5. Submit the question and observe the agent execution.
 
      ![database tools](./images/database-tables.png)
 
@@ -268,9 +271,9 @@ In this task, you will locate and review the MCP Server that has already been co
     ```
     ![database tools](./images/reco-second.png)
 
-9. Compare the answer with the returned tool data. Check the date range, totals, and calculations against the query results. 
+9. Compare the answer with the returned tool data. Check the date range, totals, and calculations against the query results.
 
-    Congratulations! You have now created a custom AI agent that can interact with Oracle AI Database through the configured Database Tools MCP Server.
+    Congratulations! You have now created a custom AI agent that can interact with Oracle AI Database through the managed MCP Server.
 
     This architecture enables AI applications to use enterprise database capabilities through a standardized MCP interface while database access remains governed independently from the agent.
 
@@ -280,4 +283,4 @@ In this task, you will locate and review the MCP Server that has already been co
 
 * Leo Alvarado, Vishal Patil, Product Management, Oracle Database Cloud Services, Multicloud
 
-**Last Updated Date** - November 11, 2026
+**Last Updated Date** - October, 2026
